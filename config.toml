@@ -1,6 +1,6 @@
 [theme]
 base = "dark"
-primaryColor = "#EAAA00"
+primaryColor = "#DDE3E8"
 backgroundColor = "#3A0F34"
 secondaryBackgroundColor = "#3A0F34"
 textColor = "#DDE3E8"
@@ -8,4 +8,3 @@ font = "sans serif"
 
 [browser]
 gatherUsageStats = false
-
