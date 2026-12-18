@@ -1,0 +1,48 @@
+{
+  "features": [
+    "DISTRICTNAME",
+    "Year",
+    "Noofvehicle_involved",
+    "Accident_Classification",
+    "Accident_Spot",
+    "Accident_Location",
+    "Accident_SubLocation",
+    "Accident_SpotB",
+    "Main_Cause",
+    "Hit_Run",
+    "Collision_Type",
+    "Junction_Control",
+    "Road_Character",
+    "Road_Type",
+    "Surface_Type",
+    "Surface_Condition",
+    "Road_Condition",
+    "Weather",
+    "Collision_TypeB"
+  ],
+  "categorical": [
+    "DISTRICTNAME",
+    "Accident_Classification",
+    "Accident_Spot",
+    "Accident_Location",
+    "Accident_SubLocation",
+    "Accident_SpotB",
+    "Main_Cause",
+    "Hit_Run",
+    "Collision_Type",
+    "Junction_Control",
+    "Road_Character",
+    "Road_Type",
+    "Surface_Type",
+    "Surface_Condition",
+    "Road_Condition",
+    "Weather",
+    "Collision_TypeB"
+  ],
+  "classes": [
+    "Damage Only",
+    "Fatal",
+    "Grievous Injury",
+    "Simple Injury"
+  ]
+}
