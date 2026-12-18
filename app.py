@@ -91,85 +91,83 @@ header[data-testid="stHeader"] {background: transparent;}
 /* keep the "reopen sidebar" button (it lives in the toolbar, so the toolbar itself must NOT be hidden) */
 [data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"] {
   display: flex !important; visibility: visible !important; opacity: 1 !important;
-  background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.05));
+  background: linear-gradient(135deg, rgba(221,227,232,.16), rgba(221,227,232,.05));
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  border: 1px solid rgba(255,255,255,.25); border-radius: 12px; color: #fff;
+  border: 1px solid rgba(221,227,232,.25); border-radius: 12px; color: #DDE3E8;
   box-shadow: 0 4px 16px rgba(0,0,0,.5);}
-[data-testid="stExpandSidebarButton"] *, [data-testid="stSidebarCollapsedControl"] * {color: #fff !important;}
+[data-testid="stExpandSidebarButton"] *, [data-testid="stSidebarCollapsedControl"] * {color: #DDE3E8 !important;}
 .block-container {padding-top: 1.4rem; padding-bottom: 2.5rem; max-width: 1450px;}
 
-/* --- black backdrop with faint colour glows (gives the glass something to blur) --- */
+/* --- Deep Aubergine backdrop with subtle palette glows --- */
 .stApp {
-  color: #e5e7eb;
+  color: #DDE3E8;
   background:
-    radial-gradient(900px 520px at 6% 3%,   rgba(230, 126, 34, .20), transparent 62%),
-    radial-gradient(800px 620px at 96% 8%,  rgba(192, 57, 43, .24), transparent 62%),
-    radial-gradient(950px 700px at 72% 98%, rgba(52, 152, 219, .17), transparent 62%),
-    radial-gradient(720px 520px at 4% 92%,  rgba(155, 89, 182, .16), transparent 62%),
-    #05060a;
+    radial-gradient(900px 520px at 6% 3%, rgba(234, 170, 0, .12), transparent 62%),
+    radial-gradient(800px 620px at 96% 8%, rgba(221, 227, 232, .08), transparent 62%),
+    #3A0F34;
   background-attachment: fixed;
 }
-h1, h2, h3, h4, h5, label, p, li, span, [data-testid="stMarkdownContainer"] {color: #e5e7eb;}
-[data-testid="stCaptionContainer"], .stApp small {color: #9ca3af !important;}
+h1, h2, h3, h4, h5, label, p, li, span, [data-testid="stMarkdownContainer"] {color: #DDE3E8;}
+[data-testid="stCaptionContainer"], .stApp small {color: rgba(221,227,232,.72) !important;}
 
 /* --- liquid-glass surfaces (dark) ------------------------------------------------- */
 [data-testid="stMetric"], [data-testid="stPlotlyChart"], [data-testid="stDataFrame"],
 [data-testid="stExpander"], [data-testid="stForm"] {
-  background: linear-gradient(135deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.03) 100%) !important;
+  background: linear-gradient(135deg, rgba(221,227,232,.10) 0%, rgba(221,227,232,.03) 100%) !important;
   -webkit-backdrop-filter: blur(22px) saturate(160%);
   backdrop-filter: blur(22px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, .15) !important;
+  border: 1px solid rgba(221, 227, 232, .15) !important;
   border-radius: 16px !important;
   box-shadow: 0 10px 34px rgba(0, 0, 0, .55),
-              inset 0 1px 0 rgba(255, 255, 255, .20),
-              inset 0 -1px 0 rgba(255, 255, 255, .05);
+              inset 0 1px 0 rgba(221, 227, 232, .20),
+              inset 0 -1px 0 rgba(221, 227, 232, .05);
 }
 [data-testid="stPlotlyChart"], [data-testid="stDataFrame"] {padding: 0; overflow: hidden;}
-[data-testid="stMetric"] {border-left: 5px solid #e74c3c !important; padding: 12px 16px;}
-[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] * {font-weight: 600; color: #9ca3af !important;}
-[data-testid="stMetricValue"], [data-testid="stMetricValue"] * {font-weight: 800; color: #ffffff !important;}
+[data-testid="stMetric"] {border-left: 5px solid #EAAA00 !important; padding: 12px 16px;}
+[data-testid="stMetricLabel"], [data-testid="stMetricLabel"] * {font-weight: 600; color: rgba(221,227,232,.72) !important;}
+[data-testid="stMetricValue"], [data-testid="stMetricValue"] * {font-weight: 800; color: #DDE3E8 !important;}
 [data-testid="stExpander"] details {background: transparent;}
 [data-testid="stSidebar"] {
-  background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.02)) !important;
+  background: linear-gradient(180deg, rgba(221,227,232,.07), rgba(221,227,232,.02)) !important;
   -webkit-backdrop-filter: blur(26px) saturate(160%); backdrop-filter: blur(26px) saturate(160%);
-  border-right: 1px solid rgba(255, 255, 255, .12);
+  border-right: 1px solid rgba(221, 227, 232, .12);
 }
 [data-testid="stSidebar"] > div:first-child {background: transparent;}
 
 /* --- hero banner (glossy glass-on-gradient) ------------------------------------------- */
 .hero {position: relative; overflow: hidden;
-       background: linear-gradient(120deg, rgba(127,29,29,.92) 0%, rgba(192,57,43,.88) 55%, rgba(230,126,34,.88) 100%);
-       border: 1px solid rgba(255,255,255,.28); border-radius: 20px; padding: 22px 28px; margin-bottom: 14px; color: #fff;
-       box-shadow: 0 12px 38px rgba(192, 57, 43, .30), inset 0 1px 0 rgba(255,255,255,.45);}
+       background: linear-gradient(120deg, #3A0F34 0%, #3A0F34 68%, #EAAA00 150%);
+       border: 1px solid rgba(221,227,232,.28); border-radius: 20px; padding: 22px 28px; margin-bottom: 14px; color: #DDE3E8;
+       box-shadow: 0 12px 38px rgba(58, 15, 52, .30), inset 0 1px 0 rgba(221,227,232,.30);}
 .hero::before {content: ""; position: absolute; inset: 0 0 52% 0;
        background: linear-gradient(180deg, rgba(255,255,255,.20), rgba(255,255,255,0)); pointer-events: none;}
-.hero-title {font-size: 1.75rem; font-weight: 800; line-height: 1.25; letter-spacing: -.3px; position: relative; color: #fff;}
-.hero-sub {font-size: .98rem; opacity: .95; margin-top: 6px; position: relative; color: #fff;}
+.hero-title {font-size: 1.75rem; font-weight: 800; line-height: 1.25; letter-spacing: -.3px; position: relative; color: #DDE3E8;}
+.hero-sub {font-size: .98rem; opacity: .95; margin-top: 6px; position: relative; color: #DDE3E8;}
 .hero-chips {margin-top: 12px; position: relative;}
-.hero-chip {display: inline-block; background: rgba(255,255,255,.18); border: 1px solid rgba(255,255,255,.40);
-            -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff;
+.hero-chip {display: inline-block; background: rgba(234,170,0,.18); border: 1px solid rgba(234,170,0,.48);
+            -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #DDE3E8;
             border-radius: 999px; padding: 3px 12px; margin-right: 8px; font-size: .82rem; font-weight: 600;}
 
 /* --- tabs ----------------------------------------------------------------------------------- */
 .stTabs [data-baseweb="tab-list"] {gap: 6px; border-bottom: 1px solid rgba(255,255,255,.14);}
 .stTabs [data-baseweb="tab"] {height: 46px; padding: 0 18px; border-radius: 12px 12px 0 0; font-weight: 600; color: #cbd5e1;}
 .stTabs [aria-selected="true"] {
-  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.04));
+  background: linear-gradient(180deg, rgba(234,170,0,.18), rgba(234,170,0,.04));
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-  color: #ff6b5b; box-shadow: inset 0 1px 0 rgba(255,255,255,.25);}
+  color: #EAAA00; box-shadow: inset 0 1px 0 rgba(221,227,232,.25);}
 
 /* --- chat ------------------------------------------------------------------------------------ */
 [data-testid="stChatMessage"] {
-  background: linear-gradient(135deg, rgba(255,255,255,.09), rgba(255,255,255,.03));
+  background: linear-gradient(135deg, rgba(221,227,232,.09), rgba(221,227,232,.03));
   -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-  border: 1px solid rgba(255,255,255,.14); border-radius: 16px; padding: 14px 18px; margin-bottom: 10px;
-  box-shadow: 0 6px 22px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.16);}
-[data-testid="stChatInput"] {border-radius: 16px; border: 1px solid rgba(255,255,255,.18);}
+  border: 1px solid rgba(221,227,232,.14); border-radius: 16px; padding: 14px 18px; margin-bottom: 10px;
+  box-shadow: 0 6px 22px rgba(0,0,0,.45), inset 0 1px 0 rgba(221,227,232,.16);}
+[data-testid="stChatInput"] {border-radius: 16px; border: 1px solid rgba(221,227,232,.18);}
 
 /* --- misc ------------------------------------------------------------------------------------ */
 iframe {border-radius: 16px; box-shadow: 0 10px 34px rgba(0, 0, 0, .55); border: 1px solid rgba(255,255,255,.15);}
 .stButton > button[kind="primary"] {border-radius: 12px; font-weight: 700; padding: .5rem 1.2rem;
-  box-shadow: 0 4px 16px rgba(231, 76, 60, .40), inset 0 1px 0 rgba(255,255,255,.30);}
+  box-shadow: 0 4px 16px rgba(234, 170, 0, .35), inset 0 1px 0 rgba(221,227,232,.30);}
 h2, h3 {font-weight: 800 !important; letter-spacing: -.2px;}
 </style>
 """
@@ -188,8 +186,8 @@ def show_df(df, **kw):
 
 
 def show_plot(fig, **kw):
-    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-                      font=dict(color="#e5e7eb"), legend=dict(font=dict(size=11)))
+    fig.update_layout(template="plotly_dark", paper_bgcolor="rgba(58,15,52,0)", plot_bgcolor="rgba(58,15,52,0)",
+                      font=dict(color="#DDE3E8"), legend=dict(font=dict(size=11)))
     fig.update_xaxes(gridcolor="rgba(255,255,255,.08)", zerolinecolor="rgba(255,255,255,.12)")
     fig.update_yaxes(gridcolor="rgba(255,255,255,.08)", zerolinecolor="rgba(255,255,255,.12)")
     try:
@@ -1546,3 +1544,4 @@ with tab_about:
   helmet / seat-belt use, impact angle). Report only the measured scores shown on the model tab.
 - **Not an official safety assessment:** interpret results alongside field investigation and official records.
 """)
+
