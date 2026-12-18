@@ -1,4 +1,5 @@
 """
+
 Karnataka District-wise Road Accident Hotspot & Severity Analyzer
 ==================================================================
 
@@ -217,13 +218,10 @@ def find_data_dir() -> Path | None:
 
 
 def prepare(df: pd.DataFrame) -> pd.DataFrame:
-    """Clean text, drop exact duplicates, derive road identifiers and flags."""
-    df = df.copy()
+    """Clean a newly loaded frame, drop duplicates, derive road IDs and flags."""
     for c in df.columns:
         if str(df[c].dtype).startswith("string") or df[c].dtype == object:
-            s = df[c].astype("object")
-            s = s.where(s.notna(), np.nan)
-            df[c] = s.str.strip()
+            df[c] = df[c].str.strip()
     df = df.drop_duplicates().reset_index(drop=True)
 
     df["Accident_Road"] = (df["Accident_Road"].str.upper()
@@ -273,7 +271,7 @@ def flag_suspect_coordinates(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-@st.cache_data(show_spinner="Loading accident data (first run only)…")
+@st.cache_resource(show_spinner="Loading accident data (first run only)…")
 def load_all(data_dir: str):
     p = Path(data_dir)
     master = prepare(pd.read_parquet(p / FILES["master"]))
@@ -893,10 +891,10 @@ yr_min, yr_max = int(master["Year"].min()), int(master["Year"].max())
 years = st.sidebar.slider("Year range", yr_min, yr_max, (2020, yr_max),
                           help="Hotspot maps use the geocoded 2020–2023 file; earlier years only "
                                "appear in district/trend views.")
-all_districts = sorted(master["DISTRICT"].astype(str).unique())
+all_districts = sorted(master["DISTRICT"].dropna().unique())
 sel_districts = st.sidebar.multiselect("District(s)", all_districts, placeholder="All districts")
-unit_pool = master if not sel_districts else master[master["DISTRICT"].astype(str).isin(sel_districts)]
-unit_options = sorted(unit_pool["UNITNAME"].astype(str).unique())
+unit_pool = master if not sel_districts else master[master["DISTRICT"].isin(sel_districts)]
+unit_options = sorted(unit_pool["UNITNAME"].dropna().unique())
 sel_units = st.sidebar.multiselect("Police station area(s)", unit_options,
                                    placeholder="All areas in selection")
 sel_sev = st.sidebar.multiselect("Severity", SEV_ORDER, default=SEV_ORDER)
@@ -920,13 +918,13 @@ st.sidebar.caption(f"Data folder: `{data_dir}`")
 
 
 def apply_filters(df: pd.DataFrame, use_years=True) -> pd.DataFrame:
-    m = df["Severity"].astype(str).isin(sel_sev) & df["Road_Class"].astype(str).isin(sel_road)
+    m = df["Severity"].isin(sel_sev) & df["Road_Class"].isin(sel_road)
     if use_years:
         m &= df["Year"].between(*years)
     if sel_districts:
-        m &= df["DISTRICT"].astype(str).isin(sel_districts)
+        m &= df["DISTRICT"].isin(sel_districts)
     if sel_units:
-        m &= df["UNITNAME"].astype(str).isin(sel_units)
+        m &= df["UNITNAME"].isin(sel_units)
     return add_score(df[m], weights)
 
 
